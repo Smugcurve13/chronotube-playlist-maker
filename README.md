@@ -28,6 +28,11 @@ Perfect for binge-watching a creator's entire catalog or archiving content in ch
 
 2. **Install dependencies:**
    ```powershell
+   pip install -r requirements.txt
+   ```
+   
+   Or install manually:
+   ```powershell
    pip install google-auth google-auth-oauthlib google-auth-httplib2 google-api-python-client python-dotenv
    ```
 
@@ -177,6 +182,7 @@ Videos **60 seconds or less** designed for mobile vertical viewing. They're trea
 chronotube-playlist-builder/
 │
 ├── main.py                 # Main script
+├── requirements.txt        # Python dependencies
 ├── client_secrets.json     # OAuth credentials (from Google Cloud)
 ├── token.pickle           # Saved authentication (auto-generated)
 ├── .env                   # Environment variables (optional)
@@ -188,11 +194,38 @@ chronotube-playlist-builder/
 
 | File | Purpose | Git Tracked? |
 |------|---------|--------------|
-| `main.py` | Core script logic | ✅ Yes |
-| `client_secrets.json` | OAuth 2.0 credentials | ❌ No (secret) |
+| `main.py` | Core script logic | ✅ Yes || `requirements.txt` | Python package dependencies | ✅ Yes || `client_secrets.json` | OAuth 2.0 credentials | ❌ No (secret) |
 | `token.pickle` | Saved login tokens | ❌ No (secret) |
 | `.env` | Environment variables | ❌ No (optional) |
 | `README.md` | Documentation | ✅ Yes |
+
+### Dependencies
+
+The `requirements.txt` file contains all Python package dependencies with pinned versions. This ensures consistent behavior across different environments.
+
+**Key dependencies:**
+- `google-api-python-client` - YouTube Data API client
+- `google-auth` - Google authentication library
+- `google-auth-oauthlib` - OAuth 2.0 flow for authentication
+- `google-auth-httplib2` - HTTP client for Google Auth
+- `python-dotenv` - Environment variable management
+
+**To update dependencies:**
+```powershell
+pip install --upgrade -r requirements.txt
+```
+
+**To regenerate requirements:**
+```powershell
+pip freeze > requirements.txt
+```
+
+**Note:** Your `requirements.txt` may include additional packages from your development environment. Only the Google API packages and python-dotenv are strictly required for this script.
+
+**If you get import errors,** ensure you have the core Google packages:
+```powershell
+pip install google-auth google-auth-oauthlib google-auth-httplib2 google-api-python-client python-dotenv
+```
 
 ---
 
@@ -579,7 +612,7 @@ If you encounter issues:
 
 Before running:
 - [ ] Python 3.7+ installed
-- [ ] Dependencies installed (`pip install ...`)
+- [ ] Dependencies installed (`pip install -r requirements.txt`)
 - [ ] `client_secrets.json` in project root
 - [ ] Channel ID configured in `main.py`
 - [ ] YouTube Data API v3 enabled in Google Cloud
